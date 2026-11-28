@@ -1,31 +1,61 @@
-use minifb::{Window, WindowOptions};
+use minifb::{Key, Window, WindowOptions};
+use rand::rngs::StdRng;
+use rand::{Rng, SeedableRng};
 
+const COUNT: usize = 2000;
 const WIDTH: usize = 900;
 const HEIGHT: usize = 600;
 const PARTICLE_SIZE: usize = 4;
+const SEED: u64 = 0x1234_5678;
 
-fn draw_practicle(buffer: &mut [u32], par: &Particle) {
-    let px = par.x as usize;
-    let py = par.y as usize;
+const COLORS: [u32; 6] = [
+    0xF87171, // red
+    0xFBBF24, // amber
+    0x34D399, // emerald
+    0x38BDF8, // sky
+    0xA78BFA, // violet
+    0xF472B6, // pink
+];
 
-    for dx in 0..PARTICLE_SIZE {
-        for dy in 0..PARTICLE_SIZE {
-            let x = px + dx;
-            let y = py + dy;
-            if x < WIDTH && y < HEIGHT {
-                buffer[y * WIDTH + x] = 0x7DF9FF;
-            }
-        }
-    }
-}
 struct Particle {
     x: f32,
     y: f32,
     vx: f32,
     vy: f32,
+    kind: usize,
+}
+
+fn draw_particle(buffer: &mut [u32], p: &Particle) {
+    let px = p.x as usize;
+    let py = p.y as usize;
+
+    for dy in 0..PARTICLE_SIZE {
+        for dx in 0..PARTICLE_SIZE {
+            let x = px + dx;
+            let y = py + dy;
+            if x < WIDTH && y < HEIGHT {
+                buffer[y * WIDTH + x] = COLORS[p.kind];
+            }
+        }
+    }
 }
 
 fn main() {
+    let mut rng = StdRng::seed_from_u64(SEED);
+    let mut particles = Vec::new();
+
+    for i in 0..COUNT {
+        particles.push(Particle {
+            x: rng.random_range(0.0..WIDTH as f32),
+            y: rng.random_range(0.0..HEIGHT as f32),
+            vx: rng.random_range(-1.0..1.0),
+            vy: rng.random_range(-1.0..1.0),
+            kind: i % COLORS.len(),
+        });
+    }
+
+    println!("particles: {}", particles.len());
+
     let mut window = match Window::new("Particle Life", WIDTH, HEIGHT, WindowOptions::default()) {
         Ok(win) => win,
         Err(err) => {
@@ -35,24 +65,22 @@ fn main() {
     };
 
     window.set_target_fps(60);
-
     let mut buffer = vec![0u32; WIDTH * HEIGHT];
-    let mut position = Particle {
-        x: 450.0,
-        y: 300.0,
-        vx: 2.0,
-        vy: 1.2,
-    };
-    while window.is_open() && !window.is_key_down(minifb::Key::Escape) {
+
+    while window.is_open() && !window.is_key_down(Key::Escape) {
         buffer.fill(0x101018);
-        position.x = (position.x + position.vx).rem_euclid(WIDTH as f32);
-        position.y = (position.y + position.vy).rem_euclid(HEIGHT as f32);
-        draw_practicle(&mut buffer, &position);
+
+        for p in &mut particles {
+            p.x = (p.x + p.vx).rem_euclid(WIDTH as f32);
+            p.y = (p.y + p.vy).rem_euclid(HEIGHT as f32);
+        }
+
+        for p in &particles {
+            draw_particle(&mut buffer, p);
+        }
+
         window
             .update_with_buffer(&buffer, WIDTH, HEIGHT)
-            .expect("mot well");
+            .expect("failed to update window");
     }
-
-    println!("particle at {} {}", position.x, position.y);
-    println!("{}", buffer.len());
 }

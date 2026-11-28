@@ -5,6 +5,7 @@ edition = "2024"
 
 [dependencies]
 minifb = "0.29"
+rand = "0.9"
 
 [profile.dev]
 opt-level = 1
