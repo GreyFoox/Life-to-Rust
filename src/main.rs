@@ -8,8 +8,10 @@ const HEIGHT: usize = 600;
 const PARTICLE_SIZE: usize = 4;
 const SEED: u64 = 0x1234_5678;
 const RMAX: f32 = 80.0;
-const FORCE: f32 = 0.01;
+const FORCE: f32 = 0.08;
 const FRICTION: f32 = 0.98;
+const MOUSE_RADIUS: f32 = 150.0;
+const MOUSE_FORCE: f32 = 5.5;
 
 const COLORS: [u32; 6] = [
     0xF87171, // red
@@ -112,6 +114,50 @@ fn main() {
 
         for p in &particles {
             draw_particle(&mut buffer, p);
+        }
+
+        let mouse = window.get_mouse_pos(minifb::MouseMode::Clamp);
+
+        if let Some((mouse_x, mouse_y)) = mouse {
+            let (mx, my) = (mouse_x as usize, mouse_y as usize);
+
+            for dy in 0..3 {
+                for dx in 0..3 {
+                    let x = mx + dx;
+                    let y = my + dy;
+                    if x < WIDTH && y < HEIGHT {
+                        buffer[y * WIDTH + x] = 0xFFFFFF;
+                    }
+                }
+            }
+        }
+
+        let left = window.get_mouse_down(minifb::MouseButton::Left);
+        let right = window.get_mouse_down(minifb::MouseButton::Right);
+
+        if let Some((mx, my)) = mouse {
+            let sign = if left {
+                1.0
+            } else if right {
+                -1.0
+            } else {
+                0.0
+            };
+
+            if sign != 0.0 {
+                for p in &mut particles {
+                    let dx = mx - p.x;
+                    let dy = my - p.y;
+                    let square_r = dx * dx + dy * dy;
+
+                    if square_r > 0.0 && square_r <= MOUSE_RADIUS * MOUSE_RADIUS {
+                        let r = square_r.sqrt().max(1.0);
+                        let f = (1.0 - r / MOUSE_RADIUS) / r * MOUSE_FORCE;
+                        p.vx += dx * f * sign;
+                        p.vy += dy * f * sign;
+                    }
+                }
+            }
         }
 
         window
