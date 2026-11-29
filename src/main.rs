@@ -7,6 +7,9 @@ const WIDTH: usize = 900;
 const HEIGHT: usize = 600;
 const PARTICLE_SIZE: usize = 4;
 const SEED: u64 = 0x1234_5678;
+const RMAX: f32 = 80.0;
+const FORCE: f32 = 0.01;
+const FRICTION: f32 = 0.98;
 
 const COLORS: [u32; 6] = [
     0xF87171, // red
@@ -15,6 +18,15 @@ const COLORS: [u32; 6] = [
     0x38BDF8, // sky
     0xA78BFA, // violet
     0xF472B6, // pink
+];
+
+const RULES: [[f32; 6]; 6] = [
+    [0.8, 0.8, 0.5, 0.5, -0.3, -0.3],
+    [0.8, 0.8, 0.5, 0.5, -0.3, -0.3],
+    [-0.3, -0.3, 0.8, 0.8, 0.5, 0.5],
+    [-0.3, -0.3, 0.8, 0.8, 0.5, 0.5],
+    [0.5, 0.5, -0.3, -0.3, 0.8, 0.8],
+    [0.5, 0.5, -0.3, -0.3, 0.8, 0.8],
 ];
 
 struct Particle {
@@ -38,6 +50,11 @@ fn draw_particle(buffer: &mut [u32], p: &Particle) {
             }
         }
     }
+}
+
+fn wrap_delta(mut diff: f32, lap: f32) -> f32 {
+    diff = diff.rem_euclid(lap);
+    if diff > lap / 2.0 { diff - lap } else { diff }
 }
 
 fn main() {
@@ -69,8 +86,26 @@ fn main() {
 
     while window.is_open() && !window.is_key_down(Key::Escape) {
         buffer.fill(0x101018);
+        let len = particles.len();
+        for i in 0..len {
+            for j in 0..len {
+                if i != j {
+                    let dx = wrap_delta(particles[j].x - particles[i].x, WIDTH as f32);
+                    let dy = wrap_delta(particles[j].y - particles[i].y, HEIGHT as f32);
+                    let square_r = dx * dx + dy * dy;
+                    if square_r > 0.0 && square_r < RMAX * RMAX {
+                        let r = square_r.sqrt().max(1.0);
+                        let f = RULES[particles[i].kind][particles[j].kind] * (1.0 - r / RMAX) / r;
+                        particles[i].vx += dx * f * FORCE;
+                        particles[i].vy += dy * f * FORCE;
+                    }
+                }
+            }
+        }
 
         for p in &mut particles {
+            p.vx *= FRICTION;
+            p.vy *= FRICTION;
             p.x = (p.x + p.vx).rem_euclid(WIDTH as f32);
             p.y = (p.y + p.vy).rem_euclid(HEIGHT as f32);
         }
