@@ -39,6 +39,37 @@ struct Particle {
     kind: usize,
 }
 
+fn add_pixel(buffer: &mut [u32], x: i32, y: i32, color: u32) {
+    let dst = buffer[(y as usize) * WIDTH + (x as usize)];
+    let src = color;
+
+    let r = (((dst >> 16) & 0xFF) + ((src >> 16) & 0xFF)).min(255);
+    let g = (((dst >> 8) & 0xFF) + ((src >> 8) & 0xFF)).min(255);
+    let b = ((dst & 0xFF) + (src & 0xFF)).min(255);
+    buffer[(y as usize) * WIDTH + (x as usize)] = (r << 16) | (g << 8) | b;
+}
+
+fn draw_glow(buffer: &mut [u32], p: &Particle) {
+    let cx = p.x as i32;
+    let cy = p.y as i32;
+    for dy in -3..=3 {
+        for dx in -3..=3 {
+            let x = cx + dx;
+            let y = cy + dy;
+            if x >= 0 && y >= 0 {
+                if (x as usize) < WIDTH && (y as usize) < HEIGHT {
+                    let color = COLORS[p.kind];
+                    let r = ((color >> 16) & 0xFF) / 4;
+                    let g = ((color >> 8) & 0xFF) / 4;
+                    let b = (color & 0xFF) / 4;
+                    let new_color = (r << 16) | (g << 8) | b;
+                    add_pixel(buffer, x, y, new_color);
+                }
+            }
+        }
+    }
+}
+
 fn draw_particle(buffer: &mut [u32], p: &Particle) {
     let px = p.x as usize;
     let py = p.y as usize;
@@ -48,7 +79,7 @@ fn draw_particle(buffer: &mut [u32], p: &Particle) {
             let x = px + dx;
             let y = py + dy;
             if x < WIDTH && y < HEIGHT {
-                buffer[y * WIDTH + x] = COLORS[p.kind];
+                add_pixel(buffer, x as i32, y as i32, COLORS[p.kind]);
             }
         }
     }
@@ -87,7 +118,10 @@ fn main() {
     let mut buffer = vec![0u32; WIDTH * HEIGHT];
 
     while window.is_open() && !window.is_key_down(Key::Escape) {
-        buffer.fill(0x101018);
+        //buffer.fill(0x101018);
+        for b in &mut buffer {
+            *b = (*b >> 1) & 0x7F7F7F;
+        }
         let len = particles.len();
         for i in 0..len {
             for j in 0..len {
@@ -113,6 +147,7 @@ fn main() {
         }
 
         for p in &particles {
+            draw_glow(&mut buffer, p);
             draw_particle(&mut buffer, p);
         }
 
