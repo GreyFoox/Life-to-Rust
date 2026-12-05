@@ -2,6 +2,8 @@
 
 ![status: work in progress](https://img.shields.io/badge/status-work%20in%20progress-orange)
 
+[![CI](https://github.com/GreyFoox/Life-to-Rust/actions/workflows/ci.yml/badge.svg)](https://github.com/GreyFoox/Life-to-Rust/actions/workflows/ci.yml)
+
 一部从 Particle Life 出发的 Rust 教程：15 讲，一讲只加一个概念，加完立刻能在窗口里看到变化。
 
 > **状态：施工中**。15 讲讲义已完成初稿；参考实现更新到 lec6，lec7–15 正在补。教程会持续修订。
@@ -213,7 +215,7 @@ cargo clippy --all-targets -- -D warnings
 - `refactor(lec6): split mvc`
 - `docs: rewrite README`
 
-常用类型：`feat` / `fix` / `refactor` / `docs` / `test` / `chore`。一讲一个 commit；提交前跑 `cargo test` 和 `cargo clippy`。
+常用类型：`feat` / `fix` / `refactor` / `docs` / `test` / `chore` / `ci`。一讲一个 commit；提交前跑 `cargo test` 和 `cargo clippy`。
 
 ## 许可
 
