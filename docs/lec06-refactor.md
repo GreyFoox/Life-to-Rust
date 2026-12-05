@@ -578,6 +578,6 @@ jj log
 
 lec5 的视觉（衰减、光晕、加色）已经做完；重构时原样搬进 `view.rs`，`model.rs` / `app.rs` 不用为它改一行。搬完再按 4.4 把 `as` 收到边界上，画面不变、代码变短。
 
-下一集（`lec7-tuning.md`）做运行中热调参：把 `Config` 从 `World` 外置到 `App`，`World::step(&self, input, config)`、`draw_world(..., config, input)` 显式收 `&Config`；右侧用滑块改它，数值显示在窗口标题。再往后（`lec11-config.md`）才用 `serde` 把 `Config` 存成 `config.json`：启动读、按键保存，那时 `Serialize` 和 `Deserialize` 对称。
+下一集（`lec07-tuning.md`）做运行中热调参：把 `Config` 从 `World` 外置到 `App`，`World::step(&self, input, config)`、`draw_world(..., config, input)` 显式收 `&Config`；右侧用滑块改它，数值显示在窗口标题。再往后（`lec11-config.md`）才用 `serde` 把 `Config` 存成 `config.json`：启动读、按键保存，那时 `Serialize` 和 `Deserialize` 对称。
 
 布局也是临时的：5 个文件不是目标，只是当前变化轴的快照；以后痛了再拆或合并。

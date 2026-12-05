@@ -59,7 +59,7 @@ Particle Life 是一类极简的粒子模拟：每种颜色代表一类粒子，
 
 ## 怎么学
 
-从 [lec1：第一束光](docs/lec1-first-light.md) 开始，按顺序读。每讲结尾都有“本步实现”和验收标准；建议自己先敲一遍，再对照参考实现。
+从 [lec1：第一束光](docs/lec01-first-light.md) 开始，按顺序读。每讲结尾都有“本步实现”和验收标准；建议自己先敲一遍，再对照参考实现。
 
 讲义里的命令假设你在自己的练习目录里从零创建 `particle-life` 项目。仓库里的 [`particle-life/`](particle-life/) 是我自己按这套讲义写出来的参考实现。
 
@@ -85,15 +85,15 @@ cargo clippy --all-targets -- -D warnings
 
 | 讲 | 主题 | Rust 知识点 | 代码 |
 | :-- | :-- | :-- | :-- |
-| [lec1](docs/lec1-first-light.md) | 第一束光：窗口、一颗粒子、四边环绕 | `struct`、`f32`、循环、`Vec<u32>` 下标 | ✅ |
-| [lec2](docs/lec2-swarm.md) | 粒子成群：`Vec`、随机、两千颗 | `Vec<T>`、`for`、`&mut`、`rand` / seed | ✅ |
-| [lec3](docs/lec3-rules.md) | 第一次“活”：颜色规则与相互作用 | 常量二维数组、嵌套循环、`as`、`rem_euclid` | ✅ |
-| [lec4](docs/lec4-mouse.md) | 用手搅动粒子：鼠标输入 | `Option`、`if let`、元组、闭包 | ✅ |
-| [lec5](docs/lec5-visual.md) | 让画面好看：拖尾与辉光 | 移位 / 位掩码、`u32` 颜色、`min` 饱和 | ✅ |
-| [lec6](docs/lec6-refactor.md) | 从脚本到结构：MVC 与纯 `step` | `mod` / `use`、`pub(crate)`、`impl` / `Default` / `#[derive(Clone)]`、`&self`、`clamp`、`#[test]` | ✅ |
-| [lec7](docs/lec7-tuning.md) | 带着滑块调参：配置外置与热调参 | `enum` / `match`、`Option<Param>`、`&mut Config`、`format!` | — |
-| [lec8](docs/lec8-wasm.md) | 同一份代码跑进浏览器和手机：wasm | `#[cfg]`、crate features、wasm 目标、条件入口 | — |
-| [lec9](docs/lec9-concurrency.md) | 先测量，再并发：线程与数据划分 | `Instant`、`'static` vs `'scope`、`thread::scope`、`chunks_mut`、`move` 闭包、`debug_assert!` | — |
+| [lec1](docs/lec01-first-light.md) | 第一束光：窗口、一颗粒子、四边环绕 | `struct`、`f32`、循环、`Vec<u32>` 下标 | ✅ |
+| [lec2](docs/lec02-swarm.md) | 粒子成群：`Vec`、随机、两千颗 | `Vec<T>`、`for`、`&mut`、`rand` / seed | ✅ |
+| [lec3](docs/lec03-rules.md) | 第一次“活”：颜色规则与相互作用 | 常量二维数组、嵌套循环、`as`、`rem_euclid` | ✅ |
+| [lec4](docs/lec04-mouse.md) | 用手搅动粒子：鼠标输入 | `Option`、`if let`、元组、闭包 | ✅ |
+| [lec5](docs/lec05-visual.md) | 让画面好看：拖尾与辉光 | 移位 / 位掩码、`u32` 颜色、`min` 饱和 | ✅ |
+| [lec6](docs/lec06-refactor.md) | 从脚本到结构：MVC 与纯 `step` | `mod` / `use`、`pub(crate)`、`impl` / `Default` / `#[derive(Clone)]`、`&self`、`clamp`、`#[test]` | ✅ |
+| [lec7](docs/lec07-tuning.md) | 带着滑块调参：配置外置与热调参 | `enum` / `match`、`Option<Param>`、`&mut Config`、`format!` | — |
+| [lec8](docs/lec08-wasm.md) | 同一份代码跑进浏览器和手机：wasm | `#[cfg]`、crate features、wasm 目标、条件入口 | — |
+| [lec9](docs/lec09-concurrency.md) | 先测量，再并发：线程与数据划分 | `Instant`、`'static` vs `'scope`、`thread::scope`、`chunks_mut`、`move` 闭包、`debug_assert!` | — |
 | [lec10](docs/lec10-pipeline.md) | 把模拟和绘制分开：管线 | `mpsc::sync_channel`、`Arc`、`Drop`、线程退出 | — |
 | [lec11](docs/lec11-config.md) | 把参数存下来：JSON 配置与版本迁移 | 泛型 `R: Rng`、trait 约束、`serde` 派生、错误 `enum` + `?` / `From` | — |
 | [lec12](docs/lec12-rules.md) | 把力法则做成插件：trait 与宏 | `trait`、`Box<dyn Trait>`、静态 / 动态分发、`macro_rules!` | — |
@@ -135,7 +135,7 @@ cargo clippy --all-targets -- -D warnings
 ```text
 .
 ├── docs/                                 # 讲义
-│   ├── lec1-first-light.md
+│   ├── lec01-first-light.md
 │   └── … lec15-fuzz.md
 ├── particle-life/                        # 参考实现
 │   ├── src/
