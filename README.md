@@ -182,12 +182,14 @@ cargo clippy --all-targets -- -D warnings
 
 ```text
 .
+├── .github/workflows/ci.yml              # CI：测试、clippy、链接检查
 ├── docs/                                 # 讲义
 │   ├── lec01-first-light.md
 │   └── … lec15-fuzz.md
 ├── particle-life/                        # 参考实现
 │   ├── src/
 │   └── Cargo.toml
+├── scripts/check_links.py                # 讲义相对链接检查
 ├── LICENSE                               # 代码许可（MIT）
 └── README.md
 ```
