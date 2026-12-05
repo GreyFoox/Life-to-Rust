@@ -1,5 +1,4 @@
 /.dsh/
-/particle-life/.jj/
 /particle-life/target/
 *.log
 .DS_Store
