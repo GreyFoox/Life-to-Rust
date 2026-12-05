@@ -103,6 +103,52 @@ cargo clippy --all-targets -- -D warnings
 
 参考实现按讲推进；讲义可以先读，代码后补。
 
+## 语法索引
+
+教程表按讲次排；这张表反过来，按语法点查讲次。同一个语法可能在多讲复用，这里标第一次系统讲它的地方。
+
+| 语法点 | 讲 | 用来解决什么 |
+| :-- | :-- | :-- |
+| `struct` / `impl` | lec1 | 把坐标、速度、种类打包成一颗粒子 |
+| `f32` / 数值后缀 | lec1 | 小数坐标与速度；`1.0f32` 消除类型歧义 |
+| `for` 区间 / 下标 | lec1 | 逐像素写 `Vec<u32>` |
+| `Vec<T>` / `push` | lec2 | 2,000 颗粒子的集合 |
+| `rand` / `SeedableRng` | lec2 | 可复现的随机初始状态 |
+| `const` / 二维数组 | lec3 | 颜色之间的规则表 |
+| `as` | lec3 | `usize` 下标与 `f32` 坐标互转 |
+| `rem_euclid` | lec3 | 越界后从另一侧绕回 |
+| `Option` / `if let` | lec4 | 鼠标可能不在窗口里 |
+| 元组 | lec4 | 一次返回 `(x, y)` |
+| 闭包 | lec4 | 传给 `retain` / `map` |
+| 位运算 / `u32` 颜色 | lec5 | 拆开、拼回 `0xRRGGBB` |
+| `&mut [u32]` / `min` | lec5 | 原地改像素，加色不溢出 |
+| `mod` / `use` / `pub(crate)` | lec6 | 拆文件，同时限制可见性 |
+| `Default` / `#[derive(Clone)]` | lec6 | 默认参数；复制整个世界 |
+| `&self` / `&mut self` / `clamp` | lec6 | 读写状态，把值压回合法区间 |
+| `#[test]` / `assert!` | lec6 | 第一个自动化测试 |
+| `enum` / `match` | lec7 | 四个滑块各对应一个变体 |
+| `Option<Param>` | lec7 | 记住正在拖哪一个 |
+| `format!` / `set_title` | lec7 | 标题实时显示参数 |
+| `#[cfg]` / Cargo features | lec8 | 同一份代码分桌面与 wasm |
+| `Instant` / `Duration` | lec9 | 先量耗时，再决定并发 |
+| `thread::scope` / `'static` | lec9 | 让线程借用栈上的数据 |
+| `chunks_mut` / `move` | lec9 | 把粒子切成互不重叠的块 |
+| `mpsc::sync_channel` | lec10 | 模拟线程把帧交给绘制线程 |
+| `Arc` / `Mutex` | lec10 | 多线程共享只读配置 |
+| `Drop` | lec10 | 退出时关通道、join 线程 |
+| 泛型 `R: Rng` / trait 约束 | lec11 | 测试时注入固定随机源 |
+| `serde` 派生 | lec11 | `Config` 与 JSON 互转 |
+| 错误 `enum` / `?` / `From` | lec11 | 把 IO、解析错误收成一个类型 |
+| `trait` / `Box<dyn Trait>` | lec12 | 力法则做成可替换的插件 |
+| `macro_rules!` | lec12 | 消掉 `Param` 的重复 `match` |
+| `HashMap` | lec13 | 按格子坐标分组 |
+| 自定义 `Iterator` / `'a` | lec13 | 9 个邻格写成一个 `for` |
+| `src/bin/` + `Instant` | lec13 | 前后对比两种实现的耗时 |
+| lib + bin / `pub use` | lec14 | 逻辑与窗口入口分开 |
+| 集成测试 / doc test | lec14 | 从 crate 外验证 API |
+| `proptest` | lec15 | 随机输入验证不变式 |
+| `cargo-fuzz` | lec15 | 覆盖率引导找崩溃 |
+
 ## 参考实现
 
 `particle-life/` 不是从别处拷来的成品，而是我自己按讲义从头写一遍的代码。
