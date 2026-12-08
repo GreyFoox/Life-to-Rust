@@ -47,6 +47,7 @@ use minifb::{Key, MouseButton, MouseMode, Window, WindowOptions};
 fn main() {
     let mut window = Window::new("mouse", 400, 300, WindowOptions::default()).unwrap();
     while window.is_open() && !window.is_key_down(Key::Escape) {
+        window.update();
         let pos = window.get_mouse_pos(MouseMode::Clamp);
         let left = window.get_mouse_down(MouseButton::Left);
         let right = window.get_mouse_down(MouseButton::Right);
@@ -153,6 +154,7 @@ fn main() {
     let mut window = Window::new("left", 400, 300, WindowOptions::default()).unwrap();
     let mut items = vec![Item { vx: 0.0 }, Item { vx: 0.0 }];
     while window.is_open() && !window.is_key_down(Key::Escape) {
+        window.update();
         if window.get_mouse_down(MouseButton::Left) {
             for item in &mut items {
                 item.vx += 0.5;
