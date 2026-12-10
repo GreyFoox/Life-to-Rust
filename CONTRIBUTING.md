@@ -10,7 +10,7 @@
 
 ```text
 feat(lec7): add live tuning sliders
-fix(lec9): keep grid order stable
+fix(lec12): keep grid order stable
 refactor(lec6): split mvc
 docs: rewrite README
 ```

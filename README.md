@@ -54,12 +54,12 @@ cargo run --release --locked
 
 ### 第 8–15 讲 · 讲义初稿
 
-8. [同一份代码跑进浏览器和手机](docs/lec08-wasm.md)
-9. [先测量，再并发](docs/lec09-concurrency.md)
-10. [把模拟和绘制分开](docs/lec10-pipeline.md)
-11. [把参数存下来](docs/lec11-config.md)
-12. [把力法则做成插件](docs/lec12-rules.md)
-13. [空间网格与自定义迭代器](docs/lec13-grid.md)
+8. [先测量，再并发](docs/lec08-concurrency.md)
+9. [把模拟和绘制分开](docs/lec09-pipeline.md)
+10. [把参数存下来](docs/lec10-config.md)
+11. [把力法则做成插件](docs/lec11-rules.md)
+12. [空间网格与自定义迭代器](docs/lec12-grid.md)
+13. [同一份代码跑进浏览器和手机](docs/lec13-wasm.md)
 14. [拆成 lib + bin](docs/lec14-lib.md)
 15. [模糊测试](docs/lec15-fuzz.md)
 

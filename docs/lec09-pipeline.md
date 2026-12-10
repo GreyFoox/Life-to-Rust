@@ -1,6 +1,6 @@
-# lec10：把模拟和绘制分开
+# lec9：把模拟和绘制分开
 
-> 前置：lec9 已 commit；物理已经会并行。  
+> 前置：lec8 已 commit；物理已经会并行。  
 > 本集目标：物理跑在独立线程，主线程只收帧和画；用 `mpsc` 传 `World`；关窗时线程能退出。  
 > 代码量：约 150 行。
 
@@ -179,7 +179,7 @@ cargo test
 cargo run
 jj status
 jj diff
-jj commit -m "feat(lec10): run simulation in its own thread"
+jj commit -m "feat(lec9): run simulation in its own thread"
 jj log
 ```
 
@@ -189,9 +189,9 @@ jj log
 - [ ] 关窗后进程退出
 - [ ] `Arc<Config>` 只构造一次
 - [ ] `cargo test` 通过
-- [ ] `jj commit -m "feat(lec10): run simulation in its own thread"`
+- [ ] `jj commit -m "feat(lec9): run simulation in its own thread"`
 
-**Reward**：`jj log` 出现 `feat(lec10)`；关窗即退，无残留进程。
+**Reward**：`jj log` 出现 `feat(lec9)`；关窗即退，无残留进程。
 
 ## 7. 下一集会遇到什么？
 

@@ -1,6 +1,6 @@
-# lec12：把力法则做成插件
+# lec11：把力法则做成插件
 
-> 前置：lec11 已 commit；`Config` 能存 JSON。  
+> 前置：lec10 已 commit；`Config` 能存 JSON。  
 > 本集目标：把“力怎么算”抽成 `trait`，运行时切换；用 `macro_rules!` 消掉滑块代码的重复。  
 > 代码量：约 100 行。
 
@@ -149,7 +149,7 @@ cargo test
 cargo run
 jj status
 jj diff
-jj commit -m "feat(lec12): pluggable force laws and param macro"
+jj commit -m "feat(lec11): pluggable force laws and param macro"
 jj log
 ```
 
@@ -159,7 +159,7 @@ jj log
 - [ ] 加一个参数只改宏表一行
 - [ ] `cargo test` 通过
 - [ ] `jj diff` 只包含 `src/*.rs`、`config.json`
-- [ ] `jj commit -m "feat(lec12): pluggable force laws and param macro"`
+- [ ] `jj commit -m "feat(lec11): pluggable force laws and param macro"`
 
 **Reward**：`config.json` 里改一个词，粒子行为就换一种——接口真的解耦了。
 

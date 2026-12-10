@@ -1,6 +1,6 @@
-# lec13：空间网格与自定义迭代器
+# lec12：空间网格与自定义迭代器
 
-> 前置：lec9 的并发、lec12 的法则插件都已 commit。  
+> 前置：lec8 的并发、lec11 的法则插件都已 commit。  
 > 本集目标：把 O(n²) 的两两比较换成网格邻居查询；用自定义 `Iterator` 遍历邻域；用 benchmark 证明收益。  
 > 代码量：约 150 行。
 
@@ -195,7 +195,7 @@ cargo run
 cargo run --bin bench
 jj status
 jj diff
-jj commit -m "perf(lec13): spatial grid for neighbor search"
+jj commit -m "perf(lec12): spatial grid for neighbor search"
 jj log
 ```
 
@@ -205,10 +205,10 @@ jj log
 - [ ] benchmark 有前后数字
 - [ ] `count = 20000` 不卡死
 - [ ] `cargo test` 通过
-- [ ] `jj commit -m "perf(lec13): spatial grid for neighbor search"`
+- [ ] `jj commit -m "perf(lec12): spatial grid for neighbor search"`
 
 **Reward**：终端里 `grid` 那列比 `brute` 小一个量级；粒子数可以往前推一个数量级。
 
 ## 7. 下一集会遇到什么？
 
-代码已经 800 行、5 个文件。下一集把它拆成 `lib` + `bin`：集成测试能直接用 crate 里的类型，文档测试能跑示例，再加一条 CI，把 fmt / clippy / test 固定下来。
+单线程网格让浏览器也有机会跑满：下一集把同一份代码编成 wasm，处理平台 `cfg`、`Rc`/`RefCell` 帧回调和手机触屏；再下一集才把项目拆成 `lib` + `bin`，补集成测试、文档测试和 CI。

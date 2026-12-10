@@ -1,6 +1,6 @@
-# lec11：把参数存下来
+# lec10：把参数存下来
 
-> 前置：lec7 的滑块已完成；lec10 的管线可选（本集不依赖线程）。  
+> 前置：lec7 的滑块已完成；lec9 的管线可选（本集不依赖线程）。  
 > 本集目标：`Config` 能存成 `config.json`、启动时读回来；随机源从外面注入；错误用自定义 `enum` + `?` 往上抛。  
 > 代码量：约 120 行。
 
@@ -260,7 +260,7 @@ cargo test
 cargo run
 jj status
 jj diff
-jj commit -m "feat(lec11): load and save config as json"
+jj commit -m "feat(lec10): load and save config as json"
 jj log
 ```
 
@@ -271,7 +271,7 @@ jj log
 - [ ] 坏 JSON 退出码 2
 - [ ] `cargo test` 通过（3 个）
 - [ ] `jj diff` 只包含 `src/*.rs`、`Cargo.toml`、`Cargo.lock`
-- [ ] `jj commit -m "feat(lec11): load and save config as json"`
+- [ ] `jj commit -m "feat(lec10): load and save config as json"`
 
 **Reward**：`config.json` 出现在项目根目录，重启后参数还在。
 

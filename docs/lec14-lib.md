@@ -1,6 +1,6 @@
 # lec14：拆成 lib + bin
 
-> 前置：lec13 已 commit；项目约 800 行。  
+> 前置：lec13 已 commit；wasm 路径已能编译；项目约 800 行。  
 > 本集目标：把逻辑拆成库（`lib`）+ 启动器（`bin`）；加集成测试、文档测试和一条 CI。  
 > 代码量：结构改动为主，约 60 行。
 
@@ -140,7 +140,7 @@ pub fn default_count() -> usize {
 
 ### 5.1 为什么还要加一个 job？
 
-lec9 的 CI 只跑桌面目标。现在多了 wasm 这条编译路径，它和桌面共用 `model` / `view`，但 `cfg` 分支不同——桌面能过，不代表 wasm 能过。
+lec8 的 CI 只跑桌面目标。现在多了 lec13 引入的 wasm 编译路径，它和桌面共用 `model` / `view`，但 `cfg` 分支不同——桌面能过，不代表 wasm 能过。
 
 两个 job 并行：`test` 跑桌面测试，`wasm` 只做交叉编译检查。
 
@@ -148,7 +148,7 @@ lec9 的 CI 只跑桌面目标。现在多了 wasm 这条编译路径，它和�
 
 **本步实现**：
 
-1. 保留 lec9 的 `test` job，不动；
+1. 保留 lec8 的 `test` job，不动；
 2. 新增 `wasm` job：装 `wasm32-unknown-unknown`，跑 `cargo check --target wasm32-unknown-unknown`；
 3. 本地先跑一次 `cargo check --target wasm32-unknown-unknown` 确认能过；
 4. 推送后确认两个 job 都是绿的。

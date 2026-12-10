@@ -1,7 +1,7 @@
 # lec15（专题）：模糊测试——把输入打烂
 
-> 前置：lec11 的 `Config::from_json` 已实现；其余集不影响。  
-> 阅读顺序：在 lec11 之后任意时间做，编号只是写作顺序。  
+> 前置：lec10 的 `Config::from_json` 已实现；其余集不影响。  
+> 阅读顺序：在 lec10 之后任意时间做，编号只是写作顺序。  
 > 本集目标：用 `proptest` 写属性测试；用 `cargo-fuzz` 做覆盖引导；至少找到一条边界。  
 > 代码量：约 60 行 + 一个 `fuzz/` 目录。
 
@@ -27,9 +27,9 @@
 - `cargo test` 绿；
 - `jj commit`。
 
-## 1. 为什么 lec11 的“垃圾输入”还不够？
+## 1. 为什么 lec10 的“垃圾输入”还不够？
 
-lec11 里那个测试只是循环 200 段随机字符串、要求不 panic。它有三个问题：
+lec10 里那个测试只是循环 200 段随机字符串、要求不 panic。它有三个问题：
 
 - **没有收缩**：失败了，你只知道“某个 37 字节的串挂了”，不知道最小反例；
 - **没有覆盖引导**：随机撞到深层分支的概率极低；
@@ -128,9 +128,9 @@ cargo +nightly fuzz run config -- -max_total_time=60
 
 1. 先加 `proptest` 依赖和两条属性，`cargo test` 过；
 2. 属性一先写“任意字符串不 panic”，确认 `from_json` 里没有 `unwrap`；
-3. 再写往返属性，给 `Config` 加 `PartialEq`（lec11 已有）；
+3. 再写往返属性，给 `Config` 加 `PartialEq`（lec10 已有）；
 4. 最后上 `cargo-fuzz`，跑 60 秒；有 crash 就修，修完把输入加进回归测试；
-5. 如果 `cargo-fuzz` 装不上（nightly 太旧），跳过第 4 步，只留 `proptest`——属性测试已经比 lec11 的 fuzz-lite 强。
+5. 如果 `cargo-fuzz` 装不上（nightly 太旧），跳过第 4 步，只留 `proptest`——属性测试已经比 lec10 的 fuzz-lite 强。
 
 **预期结果**：`proptest` 稳定通过；fuzz 至少跑过一次。
 

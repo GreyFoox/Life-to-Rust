@@ -27,21 +27,22 @@
 | `enumerate` / `into_iter` | [第 7 讲](lec07-tuning.md) | 生成并编号四块滑块 |
 | 迭代器 `find` | [第 7 讲](lec07-tuning.md) | 找到鼠标下的滑块 |
 | 3×5 点阵字体 | [第 7 讲](lec07-tuning.md) | 在面板上显示参数名和值 |
-| `#[cfg]` / Cargo features | [第 8 讲](lec08-wasm.md) | 让同一份代码分别在桌面和 WebAssembly 上运行 |
-| `Instant` / `Duration` | [第 9 讲](lec09-concurrency.md) | 测量耗时，判断是否需要并发 |
-| `thread::scope` / `'static` | [第 9 讲](lec09-concurrency.md) | 让线程借用栈上的数据 |
-| `chunks_mut` / `move` | [第 9 讲](lec09-concurrency.md) | 把粒子分成互不重叠的块 |
-| `mpsc::sync_channel` | [第 10 讲](lec10-pipeline.md) | 把模拟结果交给绘制线程 |
-| `Arc` / `Mutex` | [第 10 讲](lec10-pipeline.md) | 讨论线程间如何共享只读配置 |
-| `Drop` | [第 10 讲](lec10-pipeline.md) | 退出时关闭通道并等待线程结束 |
-| 泛型 `R: Rng` / trait 约束 | [第 11 讲](lec11-config.md) | 在测试中传入固定的随机源 |
-| `serde` 派生 | [第 11 讲](lec11-config.md) | 在 `Config` 和 JSON 之间转换 |
-| 错误 `enum` / `?` / `From` | [第 11 讲](lec11-config.md) | 用一个类型表示读写和解析错误 |
-| `trait` / `Box<dyn Trait>` | [第 12 讲](lec12-rules.md) | 让力的计算规则可以替换 |
-| `macro_rules!` | [第 12 讲](lec12-rules.md) | 减少 `Param` 中重复的 `match` |
-| `HashMap` | [第 13 讲](lec13-grid.md) | 按格子坐标给粒子分组 |
-| 自定义 `Iterator` / `'a` | [第 13 讲](lec13-grid.md) | 用一个 `for` 遍历 9 个邻格 |
-| `src/bin/` + `Instant` | [第 13 讲](lec13-grid.md) | 对比两种实现的耗时 |
+| `Instant` / `Duration` | [第 8 讲](lec08-concurrency.md) | 测量耗时，判断是否需要并发 |
+| `thread::scope` / `'static` | [第 8 讲](lec08-concurrency.md) | 让线程借用栈上的数据 |
+| `chunks_mut` / `move` | [第 8 讲](lec08-concurrency.md) | 把粒子分成互不重叠的块 |
+| `mpsc::sync_channel` | [第 9 讲](lec09-pipeline.md) | 把模拟结果交给绘制线程 |
+| `Arc` / `Mutex` | [第 9 讲](lec09-pipeline.md) | 讨论线程间如何共享只读配置 |
+| `Drop` | [第 9 讲](lec09-pipeline.md) | 退出时关闭通道并等待线程结束 |
+| 泛型 `R: Rng` / trait 约束 | [第 10 讲](lec10-config.md) | 在测试中传入固定的随机源 |
+| `serde` 派生 | [第 10 讲](lec10-config.md) | 在 `Config` 和 JSON 之间转换 |
+| 错误 `enum` / `?` / `From` | [第 10 讲](lec10-config.md) | 用一个类型表示读写和解析错误 |
+| `trait` / `Box<dyn Trait>` | [第 11 讲](lec11-rules.md) | 让力的计算规则可以替换 |
+| `macro_rules!` | [第 11 讲](lec11-rules.md) | 减少 `Param` 中重复的 `match` |
+| `HashMap` | [第 12 讲](lec12-grid.md) | 按格子坐标给粒子分组 |
+| 自定义 `Iterator` / `'a` | [第 12 讲](lec12-grid.md) | 用一个 `for` 遍历 9 个邻格 |
+| `src/bin/` + `Instant` | [第 12 讲](lec12-grid.md) | 对比两种实现的耗时 |
+| `#[cfg]` / Cargo features | [第 13 讲](lec13-wasm.md) | 让同一份代码分别在桌面和 WebAssembly 上运行 |
+| `Rc` / `RefCell` | [第 13 讲](lec13-wasm.md) | 在单线程 wasm 回调里共享并修改 `App` |
 | lib + bin / `pub use` | [第 14 讲](lec14-lib.md) | 将逻辑和窗口入口拆开 |
 | 集成测试 / 文档测试 | [第 14 讲](lec14-lib.md) | 从 crate 外验证 API |
 | `proptest` | [第 15 讲](lec15-fuzz.md) | 验证随机输入下的不变式 |
@@ -51,7 +52,6 @@
 
 - `async` / `await`、Tokio、Rayon 和无锁队列。线程练习用 `thread::scope` 和 `mpsc`。
 - `unsafe`、FFI、自定义分配器和 `no_std`。项目是桌面应用，使用标准库。
-- `Rc` / `RefCell` 和多所有者共享。模拟状态按单一所有者组织。
 - 过程宏及自定义派生宏。教程使用现成的派生宏，也用 `macro_rules!` 减少重复代码。
 - GAT、HRTB 和 const generics。现有练习用基础类型系统就能完成。
 - 网络、数据库、Web 服务、发布到 crates.io 和 Cargo workspace。参考实现是一个本地运行的 Cargo 包。

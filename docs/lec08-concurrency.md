@@ -1,7 +1,7 @@
-# lec9：先测量，再并发
+# lec8：先测量，再并发
 
-> 前置：lec7 的 `2.2`（`Config` 外置）已完成；lec8 可选，不挡本集。  
-> 本集目标：量出单帧物理耗时；用 `thread::scope` 并行；报告加速比；wasm 走单线程。  
+> 前置：lec7 已 commit；`Config` 已外置到 `App`。  
+> 本集目标：量出单帧物理耗时；用 `thread::scope` 并行；报告加速比。  
 > 代码量：约 120 行。
 
 ## 0. 这一集要证明什么？
@@ -14,9 +14,8 @@
 
 ### 明确不做什么？
 
-- 不改算法（空间网格在 lec13）；
+- 不改算法（空间网格在 lec12）；
 - 不上线程池、不上 `rayon`；
-- wasm 不并行（没有 `SharedArrayBuffer`）。
 
 ### 怎么算通过？
 
@@ -151,21 +150,7 @@ fn main() {
 
 **预期结果**：`cargo run` 画面一致，`physics` 耗时下降；`cargo test` 仍绿。
 
-## 4. 怎么让 wasm 还是单线程？
-
-wasm 没有系统线程，代码里要用 `cfg` 分叉：
-
-**本步实现**：
-
-1. 抽一个 `fn physics(world: &World, config: &Config, acc: &mut [(f32, f32)])`；
-2. `#[cfg(not(target_arch = "wasm32"))]` 版本用 `thread::scope`；
-3. `#[cfg(target_arch = "wasm32")]` 版本就是一个普通 `for` 循环；
-4. `step` 里调用同名函数，编译器按目标选版本；
-5. 浏览器里 `physics` 打印仍会出现，只是数字更大。
-
-**预期结果**：桌面多线程、浏览器单线程，两边都能跑。
-
-## 5. 加速比怎么算、怎么解释？
+## 4. 加速比怎么算、怎么解释？
 
 - 加速比 `S = T1 / Tn`，`T1` 是单线程耗时，`Tn` 是 n 线程；
 - 理想是 n，实际上受同步、内存带宽、串行部分限制（Amdahl 定律）；
@@ -178,15 +163,15 @@ wasm 没有系统线程，代码里要用 `cfg` 分叉：
 2. 把线程数设成 1 再跑一遍，比较所有粒子坐标；
 3. 如果不等，先查是不是把 `acc` 的写回顺序改了。
 
-## 6. 怎么让每次提交都过质量门？
+## 5. 怎么让每次提交都过质量门？
 
-### 6.1 为什么门禁要早，而不是最后一集？
+### 5.1 为什么门禁要早，而不是最后一集？
 
 质量门晚一天，坏代码就多待一天。`fmt` / `clippy` / `test` 是最便宜的三条：它们不保证对，但能挡住“格式混乱、常见坑、测试挂了还提交”。
 
 这一集就上，后面每集都过。
 
-### 6.2 本步怎么加第一条 CI？
+### 5.2 本步怎么加第一条 CI？
 
 **本步实现**：
 
@@ -214,9 +199,9 @@ jobs:
 
 **预期结果**：CI 页面三条全绿；之后每次提交都跑。
 
-## 7. 怎么用不变式守住状态？
+## 6. 怎么用不变式守住状态？
 
-### 7.1 `debug_assert!` 什么时候生效？
+### 6.1 `debug_assert!` 什么时候生效？
 
 ```rust
 fn average(xs: &[f32]) -> f32 {
@@ -242,7 +227,7 @@ fn main() {
 - 它表达的是“这个函数的前提”，写下来比口头约定强；
 - 测试默认跑 debug，所以测试能抓到；发布版不会因为断言崩掉。
 
-### 7.2 本步加哪些不变式？
+### 6.2 本步加哪些不变式？
 
 **本步实现**：
 
@@ -253,7 +238,7 @@ fn main() {
 
 **预期结果**：正常跑不触发；人为注入 `NaN` 或越界时立刻失败。
 
-## 8. 怎么提交？
+## 7. 怎么提交？
 
 ```bash
 cargo fmt
@@ -262,7 +247,7 @@ cargo test
 cargo run
 jj status
 jj diff
-jj commit -m "perf(lec9): parallelize physics with scoped threads"
+jj commit -m "perf(lec8): parallelize physics with scoped threads"
 jj log
 ```
 
@@ -272,10 +257,10 @@ jj log
 - [ ] 多线程与单线程结果一致
 - [ ] 加速比记录在 commit message 或 `progress.md`
 - [ ] `cargo test` 通过
-- [ ] `jj commit -m "perf(lec9): parallelize physics with scoped threads"`
+- [ ] `jj commit -m "perf(lec8): parallelize physics with scoped threads"`
 
-**Reward**：`physics` 那行数字明显变小，`jj log` 出现 `perf(lec9)`。
+**Reward**：`physics` 那行数字明显变小，`jj log` 出现 `perf(lec8)`。
 
-## 9. 下一集会遇到什么？
+## 8. 下一集会遇到什么？
 
 物理快了，但绘制还卡在同一根线程上：下一集把模拟放进独立线程，用 `mpsc` 把每帧的 `World` 传给渲染线程，顺便讲 `Arc`、`Mutex` 和线程退出。
