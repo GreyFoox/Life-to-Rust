@@ -48,3 +48,73 @@ impl Default for Config {
         }
     }
 }
+
+#[derive(Clone, Copy, PartialEq)]
+pub(crate) enum Param {
+    Force,
+    Friction,
+    RMax,
+    MouseForce,
+}
+
+impl Param {
+    pub(crate) fn range(&self) -> (f32, f32) {
+        match self {
+            Self::Force => (0.0, 0.3),
+            Self::Friction => (0.8, 1.0),
+            Self::RMax => (20.0, 200.0),
+            Self::MouseForce => (0.0, 20.0),
+        }
+    }
+
+    pub(crate) fn get(&self, config: &Config) -> f32 {
+        match self {
+            Self::Force => config.force,
+            Self::Friction => config.friction,
+            Self::RMax => config.r_max,
+            Param::MouseForce => config.mouse_force,
+        }
+    }
+
+    pub(crate) fn set(&self, config: &mut Config, t: f32) {
+        let (min, max) = self.range();
+        let v = min + t * (max - min);
+        match self {
+            Self::Force => config.force = v,
+            Self::Friction => config.friction = v,
+            Self::RMax => config.r_max = v,
+            Self::MouseForce => config.mouse_force = v,
+        }
+    }
+}
+
+pub(crate) struct Slider {
+    pub(crate) param: Param,
+    pub(crate) x: usize,
+    pub(crate) y: usize,
+    pub(crate) w: usize,
+    pub(crate) h: usize,
+}
+
+pub(crate) fn sliders(config: &Config) -> Vec<Slider> {
+    let x0 = config.width - 150 + 8;
+
+    let params = vec![
+        Param::Force,
+        Param::Friction,
+        Param::RMax,
+        Param::MouseForce,
+    ];
+
+    let mut res = Vec::new();
+    for (i, param) in params.into_iter().enumerate() {
+        res.push(Slider {
+            param,
+            x: x0,
+            y: 40 + i * 70,
+            w: 134,
+            h: 16,
+        });
+    }
+    res
+}

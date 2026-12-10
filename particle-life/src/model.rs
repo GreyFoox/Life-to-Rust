@@ -21,7 +21,6 @@ pub(crate) struct Input {
 #[derive(Clone)]
 pub(crate) struct World {
     pub(crate) particles: Vec<Particle>,
-    pub(crate) config: Config,
 }
 
 fn wrap_delta(mut diff: f32, lap: f32) -> f32 {
@@ -30,7 +29,7 @@ fn wrap_delta(mut diff: f32, lap: f32) -> f32 {
 }
 
 impl World {
-    pub(crate) fn new(config: Config) -> Self {
+    pub(crate) fn new(config: &Config) -> Self {
         let mut rng = StdRng::seed_from_u64(config.seed);
         let mut particles = Vec::new();
 
@@ -44,20 +43,20 @@ impl World {
             });
         }
 
-        Self { particles, config }
+        Self { particles }
     }
 
-    pub(crate) fn step(&self, input: &Input) -> Self {
+    pub(crate) fn step(&self, input: &Input, config: &Config) -> Self {
         let mut next = self.clone();
 
-        let width = next.config.width;
-        let height = next.config.height;
-        let r_max = next.config.r_max;
-        let force = next.config.force;
-        let friction = next.config.friction;
-        let rules = next.config.rules;
-        let mouse_radius = next.config.mouse_radius;
-        let mouse_force = next.config.mouse_force;
+        let width = config.width;
+        let height = config.height;
+        let r_max = config.r_max;
+        let force = config.force;
+        let friction = config.friction;
+        let rules = config.rules;
+        let mouse_radius = config.mouse_radius;
+        let mouse_force = config.mouse_force;
 
         let len = next.particles.len();
         for i in 0..len {
@@ -127,11 +126,11 @@ mod tests {
             ..Config::default()
         };
 
-        let mut world = World::new(cfg);
+        let mut world = World::new(&cfg);
         world.particles[0].x = 99.0;
         world.particles[0].vx = 10.0;
 
-        let next = world.step(&Input::default());
+        let next = world.step(&Input::default(), &cfg);
 
         assert!((0.0..100.0).contains(&next.particles[0].x));
         assert_eq!(world.particles[0].x, 99.0);
