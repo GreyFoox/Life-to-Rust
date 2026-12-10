@@ -22,8 +22,11 @@
 | `&self` / `&mut self` / `clamp` | [第 6 讲](lec06-refactor.md) | 读写状态，把数值限制在合法区间 |
 | `#[test]` / `assert!` | [第 6 讲](lec06-refactor.md) | 编写第一个自动化测试 |
 | `enum` / `match` | [第 7 讲](lec07-tuning.md) | 用四个枚举变体表示四个滑块 |
+| `#[derive(Clone, Copy, PartialEq)]` | [第 7 讲](lec07-tuning.md) | 让参数能复制、能比较 |
 | `Option<Param>` | [第 7 讲](lec07-tuning.md) | 记住当前拖动的滑块 |
-| `format!` / `set_title` | [第 7 讲](lec07-tuning.md) | 在窗口标题实时显示参数 |
+| `enumerate` / `into_iter` | [第 7 讲](lec07-tuning.md) | 生成并编号四块滑块 |
+| 迭代器 `find` | [第 7 讲](lec07-tuning.md) | 找到鼠标下的滑块 |
+| 3×5 点阵字体 | [第 7 讲](lec07-tuning.md) | 在面板上显示参数名和值 |
 | `#[cfg]` / Cargo features | [第 8 讲](lec08-wasm.md) | 让同一份代码分别在桌面和 WebAssembly 上运行 |
 | `Instant` / `Duration` | [第 9 讲](lec09-concurrency.md) | 测量耗时，判断是否需要并发 |
 | `thread::scope` / `'static` | [第 9 讲](lec09-concurrency.md) | 让线程借用栈上的数据 |

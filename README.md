@@ -21,7 +21,7 @@
 练习从绘制并移动单个粒子开始，逐步加入多种粒子、吸引与排斥规则以及鼠标交互，同时介绍 Rust 编程基础与项目组织。
 
 > [!NOTE]
-> 15 讲的讲义已有初稿，前 6 讲已有参考实现。蟹壳的橙色部分表示参考实现的完成比例。
+> 15 讲的讲义已有初稿，前 7 讲已有参考实现。蟹壳的橙色部分表示参考实现的完成比例。
 
 ## 快速开始
 
@@ -40,7 +40,7 @@ cargo run --release --locked
 
 ## 课程目录
 
-### 第 1–6 讲 · 讲义与参考代码
+### 第 1–7 讲 · 讲义与参考代码
 
 「参考代码」链接到该讲完成时的仓库版本。运行这些历史版本时，请在仓库根目录运行 Cargo。
 
@@ -50,10 +50,10 @@ cargo run --release --locked
 4. [用手搅动粒子](docs/lec04-mouse.md) · [参考代码](https://github.com/GreyFoox/Life-to-Rust/tree/5a23a387488a704820356888a56cf804f3c299fc)
 5. [让画面好看](docs/lec05-visual.md) · [参考代码](https://github.com/GreyFoox/Life-to-Rust/tree/8524fb3909b3c7b41c8f20d812315a5e264115ba)
 6. [从脚本到结构](docs/lec06-refactor.md) · [参考代码](https://github.com/GreyFoox/Life-to-Rust/tree/f3565925a2a54fa4f51e791fc091b108be79cb58)
+7. [带着滑块调参](docs/lec07-tuning.md) · [参考代码](https://github.com/GreyFoox/Life-to-Rust/tree/lec7)
 
-### 第 7–15 讲 · 讲义初稿
+### 第 8–15 讲 · 讲义初稿
 
-7. [带着滑块调参](docs/lec07-tuning.md)
 8. [同一份代码跑进浏览器和手机](docs/lec08-wasm.md)
 9. [先测量，再并发](docs/lec09-concurrency.md)
 10. [把模拟和绘制分开](docs/lec10-pipeline.md)
